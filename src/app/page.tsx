@@ -53,14 +53,10 @@ export default function Home() {
           initial={{ opacity: 0, scale: 0.8 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ delay: 0.6, duration: 1.2, type: "spring" }}
-          className="relative z-20"
+          className="relative z-20 text-6xl md:text-8xl lg:text-9xl font-normal text-white"
+          style={{ fontFamily: "var(--font-great-vibes)" }}
         >
-          <span
-            className="text-6xl md:text-8xl lg:text-9xl font-normal bg-gradient-to-r from-rose-300 via-pink-200 to-rose-300 bg-clip-text text-transparent romantic-glow"
-            style={{ fontFamily: "var(--font-great-vibes)" }}
-          >
-            <LetterReveal text={name} delay={0.8} />
-          </span>
+          <LetterReveal text={name} delay={0.8} />
         </motion.h1>
 
         {/* Underline decoration */}

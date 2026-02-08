@@ -11,20 +11,24 @@ export default function LetterReveal({
   className?: string;
   delay?: number;
 }) {
-  // Total time for all letters to finish revealing
   const revealDone = delay + text.length * 0.12 + 0.7;
 
   return (
     <motion.span
       className={className}
-      // After reveal completes, start a heartbeat pulse on the whole name
+      style={{
+        // Permanent strong base glow so the name is always bright
+        textShadow:
+          "0 0 20px rgba(255,200,220,0.7), 0 0 50px rgba(255,0,80,0.35), 0 0 80px rgba(255,0,80,0.15)",
+      }}
+      // Heartbeat: glow intensifies on beat, text stays fully visible
       animate={{
-        opacity: [0.45, 1, 1, 0.45],
+        opacity: [0.95, 1, 1, 0.95],
         filter: [
-          "drop-shadow(0 0 8px rgba(255,100,150,0.2))",
-          "drop-shadow(0 0 35px rgba(255,80,130,0.9))",
-          "drop-shadow(0 0 20px rgba(255,100,150,0.5))",
-          "drop-shadow(0 0 8px rgba(255,100,150,0.2))",
+          "drop-shadow(0 0 15px rgba(255,120,170,0.4))",
+          "drop-shadow(0 0 50px rgba(255,50,120,0.85)) drop-shadow(0 0 100px rgba(255,0,80,0.4))",
+          "drop-shadow(0 0 35px rgba(255,120,170,0.5))",
+          "drop-shadow(0 0 15px rgba(255,120,170,0.4))",
         ],
         scale: [1, 1.03, 1, 0.98, 1],
       }}
@@ -49,20 +53,11 @@ export default function LetterReveal({
             y: 0,
             scale: 1,
             filter: "blur(0px)",
-            textShadow: [
-              "0 0 0px rgba(255,150,180,0)",
-              "0 0 30px rgba(255,100,150,0.8)",
-              "0 0 10px rgba(255,100,150,0.3)",
-            ],
           }}
           transition={{
             delay: delay + i * 0.12,
             duration: 0.7,
             ease: "easeOut",
-            textShadow: {
-              delay: delay + i * 0.12 + 0.3,
-              duration: 1,
-            },
           }}
           className="inline-block"
           style={{ whiteSpace: char === " " ? "pre" : undefined }}

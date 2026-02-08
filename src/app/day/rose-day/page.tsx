@@ -90,7 +90,7 @@ export default function RoseDayPage() {
             A rose for
           </p>
           <h1
-            className="text-5xl md:text-7xl lg:text-8xl bg-gradient-to-r from-red-400 via-rose-300 to-pink-400 bg-clip-text text-transparent romantic-glow"
+            className="text-5xl md:text-7xl lg:text-8xl text-white"
             style={{ fontFamily: "var(--font-great-vibes)" }}
           >
             <LetterReveal text={name} delay={1.2} />
